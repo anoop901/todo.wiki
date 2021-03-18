@@ -1,4 +1,4 @@
-# App design
+# Design
 The app keeps track of the user’s tasks and recurrences.
 ## Concepts
 ### Tasks
