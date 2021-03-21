@@ -1,1 +1,1 @@
-Welcome to the todo-app wiki!
+See the [design](https://github.com/anoop901/todo-app/wiki/Design).
