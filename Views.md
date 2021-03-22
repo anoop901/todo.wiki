@@ -6,6 +6,10 @@ The user can view tasks (including instances of recurrences), along with their n
 
 The user can complete tasks by clicking the circle on the left. The user can drop or delete tasks by hovering over a task list item, and clicking the buttons that appear (desktop only).
 
+[TODO: think about how to display recurrences, which may have a large or infinite number of instances]
+
+[TODO: group and sort by planned-date]
+
 ## Creating tasks
 
 [[https://github.com/anoop901/todo-app/blob/main/diagrams/Tasks view create task menu.png]]
@@ -23,10 +27,6 @@ When the user clicks on a task, the task details menu appears. or postpone tasks
 [[https://github.com/anoop901/todo-app/blob/main/diagrams/Tasks view task details menu.png]]
 
 The user can configure tasks (e.g. edit name, or configure what happens when the planned date is passed).
-
-[TODO: think about how to display recurrences, which may have a large or infinite number of instances]
-
-[TODO: group and sort by planned-date]
 
 # Recurrences List View
 
