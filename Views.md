@@ -10,6 +10,8 @@ The user can complete tasks by clicking the circle on the left. The user can dro
 
 [TODO: group and sort by planned-date]
 
+[TODO: filter out completed/dropped tasks by default, but somehow still let the user see them if they want]
+
 ## Creating tasks
 
 [[https://github.com/anoop901/todo-app/blob/main/diagrams/Tasks view create task menu.png]]
