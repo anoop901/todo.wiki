@@ -40,4 +40,4 @@ The user can add or deactivate recurrences.
 
 # Recurrence View
 
-The user can see a list of all completed/cancelled instances of a recurrence. This can help the users identify habits that they are good about, and habits that they might want to get better about.
+The user can see a list of all completed/cancelled instances of a recurrence. This can help the users identify habits that they are good about, and habits that they might want to get better about. This might work as a sub-view or sidebar of the Recurrences List view.
