@@ -1,17 +1,29 @@
-# Recurrences collection
+# Data types
 
-The "recurrences" collection holds information about the schedules of recurring tasks. It contains one document corresponding to each recurring task.
+## Recurrence
+The "recurrences" collection contains documents holding information about recurring tasks. There could be infinitely many occurrences of a recurring task, so they are not all stored in the "tasks" collection. Instead, the presence of a document in the "recurrences" collection implies the existence of these occurrences of recurring tasks. All these occurrences are implicitly in the pending state. A "recurrences" document contains enough information to automatically create documents in the "tasks" collection, each with a different `plannedDate`, as they are needed.
 ```
 interface Recurrence {
-  name: string;
+  recurringTaskTemplate: RecurringTaskTemplate;
   schedule: Schedule;
   initialPlannedDate: Date;
+  endDate?: Date;
 }
 ```
 
-There are various types of schedules:
+## RecurringTaskTemplate
+Information needed to automatically create occurrences of recurring tasks when needed.
 ```
-type Schedule = DailySchedule | WeeklySchedule |;
+interface RecurringTaskTemplate {
+  name: string;
+  // ...anything else needed to create a task other than the planned date
+}
+```
+
+## Schedule
+A "schedule" is a way of determining when the next occurrences of a recurring task are, given a starting point. There are various types of schedules:
+```
+type Schedule = DailySchedule | WeeklySchedule | /* ... the rest of them */;
 
 interface DailySchedule {
   type: "DailySchedule";
@@ -56,3 +68,20 @@ Here are some examples of schedules, assuming that `initialPlannedDate` is 2021-
 * `{ type: "MonthlyOnDayOfIndexedWeekSchedule", cycleLength: 3 }` means repeat on the second Wednesday of the month every 3 months at 23:24.
 * `{ type: "MonthlyOnDayOfReverseIndexedWeekSchedule" }` means repeat on the third-to-last Wednesday of every month at 23:24.
 * `{ type: "MonthlyOnDayOfReverseIndexedWeekSchedule", cycleLength: 3 }` means repeat on the third-to-last Wednesday of the month every 3 months at 23:24.
+
+## Task
+[TODO: design updates to Task interface]
+
+# Interactions involving recurring tasks
+
+## Creating a recurring task
+In the New Task form, there is a checkbox for the user to indicate that they want to create a recurring task. When the checkbox is activated, new controls appear allowing the user to configure the schedule and the end date. When the form is submitted, a new "recurrence" document is created using this information. The `initialPlannedDate` comes from the same control that would have specified the planned date for non-recurring tasks, and the rest of the controls that would have been used for non-recurring tasks determine the recurring task template. (No "tasks" documents are created.)
+
+## Viewing occurrences of recurring tasks
+The tasks view is capable of showing all occurrences of recurring tasks. It calculates when each occurrence would be, and shows a task list item for each one, which appear alongside the ones for non-recurring tasks. Since there could be infinitely many of these, the view only calculates and displays as many as can fit on the page (plus some buffer). As the user scrolls down, the view shows more tasks, which might require it to calculate further occurrences of recurring tasks.
+
+## Editing an occurrence of a recurring task
+[TODO]
+
+## Turning a non-recurring task into a recurring task
+[TODO]
