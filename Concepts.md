@@ -13,6 +13,9 @@ The user may postpone a task with a planned date by specifying a new planned dat
 The app enforces the invariant that no pending task has a planned date in the past. [TODO: Think about specifically when to consider a date “in the past”, since this can vary by time zone.] If this invariant would be broken by the passage of time, the app must automatically restore it by either marking it “complete”, marking it “dropped”, or postponing it. The user can configure this behavior on a per-task basis.
 
 # Recurrences
+
+[[Recurrences design]]
+
 Recurrences are a way for the app to represent a task that recurs according to a schedule. There can be infinitely many of them, so the tasks are not actually created until necessary.
 
 For each recurrence, the user must specify the schedule at which it repeats. For example, “every day”, “every Saturday”, “5th of every month”, etc. [TODO: enumerate all possible types of schedules]
