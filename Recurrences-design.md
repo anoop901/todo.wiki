@@ -70,7 +70,14 @@ Here are some examples of schedules, assuming that `initialPlannedDate` is 2021-
 * `{ type: "MonthlyOnDayOfReverseIndexedWeekSchedule", cycleLength: 3 }` means repeat on the third-to-last Wednesday of the month every 3 months at 23:24.
 
 ## Task
-[TODO: design updates to Task interface]
+```
+interface Task {
+  // ...existing fields
+  recurrence?: string; // id in recurrences collection
+}
+```
+
+Non-recurring tasks omit the recurrence field. Recurring task occurrences set the recurrence field to the id of whichever recurrence they were created from. The planned dates and other fields of these tasks might differ from when they were originally created.
 
 # Interactions involving recurring tasks
 
