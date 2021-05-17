@@ -19,7 +19,7 @@ A `Task` can now have multiple planned dates. The `plannedDates` Date array repl
 Some "tasks" documents may be created as a result of [editing an occurrence of a recurring task](#editing-an-occurrence-of-a-recurring-task). When this happens, the new "tasks" document's `origin` is set to the id of the recurring task that caused it to be created. Even though this task can no longer be determined from the original recurring task's document, it is still considered an occurrence of it. Only non-recurring tasks can have a `origin`, and only recurring tasks can be the `origin` of another task.
 
 ## Schedule
-A "schedule" is a way of determining when the next occurrences of a recurring task are, given a starting point. There are various types of schedules:
+A "schedule" is a way of determining when the next occurrences of a recurring task are, starting from the latest Date in `plannedDates`. There are various types of schedules:
 ```
 type Schedule = DailySchedule | WeeklySchedule | /* ... the rest of them */;
 
@@ -81,9 +81,17 @@ Each occurrence of a recurring task can be selected for editing.
 
 ### Editing the planned date
 
-If this occurrence corresponds to one of the entries in the planned date array, editing the planned date of this occurrence will edit that array entry. (TODO: What happens if this edit causes the array to stop being sorted? Maybe the entries that the current planned date passes by should be removed?)
+If this occurrence corresponds to one of the entries in the planned date array, editing the planned date of this occurrence will edit that array entry. (TODO: What happens if this edit causes the array to stop being sorted? Maybe the entries that the current planned date passes by should be removed?) If this entry was the latest planned date, the next planned date is calculated using the schedule, and added to the planned dates array before the current occurrence's planned date is edited. This ensures that the future extrapolated planned dates remain unchanged.
 
-If this occurrence's planned date was calculated by extrapolating 
+If this occurrence's planned date was calculated by extrapolating the latest explicit planned date, editing the planned date causes all the planned dates up to the occurrence after the current occurrence to be calculated and added to the planned dates array. Then, the planned date corresponding to the current occurrence is edited.
+
+### Editing other fields, such as the name and state
+
+First, the recurring task is edited such that it no longer implies the presence of this occurrence, like so:
+- If this occurrence corresponds to one of the entries in the planned date array, editing a field of this occurrence will remove that array entry.  If this entry was the latest planned date, the next planned date is calculated using the schedule, and added to the planned dates array before the current occurrence's planned date is edited.
+- If this occurrence's planned date was calculated by extrapolating the latest explicit planned date, editing the planned date causes all the planned dates up to the occurrence after the current occurrence to be calculated and added to the planned dates array, except for the current occurrence. Then, the planned date corresponding to the current occurrence is edited.
+
+Then, to replace it, a new Task is added to the "tasks" collection, with an `origin` set to the original recurring task. The other fields of the new Task are copied from the recurring task. Then, the edits are applied to the newly created Task.
 
 ## Turning a non-recurring task into a recurring task
 (TODO)
