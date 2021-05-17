@@ -1,6 +1,6 @@
 # Data types
 
-## Task
+## Task (type of documents in "tasks" collection)
 ```
 interface Task {
   // ...existing fields
