@@ -14,7 +14,7 @@ The app enforces the invariant that no pending task has a planned date in the pa
 
 # Recurrences
 
-[[Recurrences design]]
+[[Recurring tasks design]]
 
 Recurrences are a way for the app to represent a task that recurs according to a schedule. There can be infinitely many of them, so the tasks are not actually created until necessary.
 
