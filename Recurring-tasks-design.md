@@ -54,7 +54,7 @@ interface MonthlyOnDayOfReverseIndexedWeekSchedule {
 }
 ```
 
-Here are some examples of schedules, assuming that `initialPlannedDate` is 2021-05-12 23:24, which falls into the second of four Wednesdays in May 2021.
+Here are some examples of schedules, assuming that the latest entry in `plannedDates` is 2021-05-12 23:24, which falls into the second of four Wednesdays in May 2021.
 * `{ type: "DailySchedule" }` means repeat every day at 23:24.
 * `{ type: "DailySchedule", cycleLength: 3 }` means repeat every 3 days at 23:24.
 * `{ type: "WeeklySchedule" }` means repeat every Wednesday at 23:24.
@@ -76,7 +76,14 @@ The user can create non-recurring tasks as before. When a non-recurring task is 
 The tasks view is capable of showing all occurrences of recurring tasks as separate task list items. It calculates when each occurrence would be, and shows a task list item for each one, which appear alongside the ones for non-recurring tasks. Since there could be infinitely many of these, the view only calculates and displays as many as can fit on the page (plus some buffer). As the user scrolls down, the view shows more tasks, which might require it to calculate further occurrences of recurring tasks.
 
 ## Editing an occurrence of a recurring task
-[TODO]
+
+Each occurrence of a recurring task can be selected for editing.
+
+### Editing the planned date
+
+If this occurrence corresponds to one of the entries in the planned date array, editing the planned date of this occurrence will edit that array entry. (TODO: What happens if this edit causes the array to stop being sorted? Maybe the entries that the current planned date passes by should be removed?)
+
+If this occurrence's planned date was calculated by extrapolating 
 
 ## Turning a non-recurring task into a recurring task
-[TODO]
+(TODO)
