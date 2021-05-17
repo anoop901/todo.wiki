@@ -1,24 +1,20 @@
 # Data types
 
-## Recurrence
-The "recurrences" collection contains documents holding information about recurring tasks. There could be infinitely many occurrences of a recurring task, so they are not all stored in the "tasks" collection. Instead, the presence of a document in the "recurrences" collection implies the existence of these occurrences of recurring tasks. All these occurrences are implicitly in the pending state. A "recurrences" document contains enough information to automatically create documents in the "tasks" collection, each with a different `plannedDate`, as they are needed.
+## Task
 ```
-interface Recurrence {
-  recurringTaskTemplate: RecurringTaskTemplate;
-  schedule: Schedule;
-  initialPlannedDate: Date;
-  endDate?: Date;
+interface Task {
+  // ...existing fields
+
+  plannedDates: Date[];
+
+  schedule?: Schedule;
+  endDate?: Date; // only used when schedule is present
+
+  recurrence?: string; // id in the tasks collection. only used when schedule is not present
 }
 ```
 
-## RecurringTaskTemplate
-Information needed to automatically create occurrences of recurring tasks when needed.
-```
-interface RecurringTaskTemplate {
-  name: string;
-  // ...anything else needed to create a task other than the planned date
-}
-```
+A `Task` can now have multiple planned dates. The `plannedDates` Date array replaces the previous `plannedDate` Date, and explicitly lists a finite number of dates that the task occurs. Furthermore, the optional `schedule` field implicitly specifies further occurrences after the latest one in the `plannedDates` array occurring on a regular schedule (potentially infinitely). See [below](#Schedule) for details. **Recurring tasks** are tasks whose `schedule` is specified. If `schedule` is specified, an optional `endDate` specifies when the occurrences end (inclusive).
 
 ## Schedule
 A "schedule" is a way of determining when the next occurrences of a recurring task are, given a starting point. There are various types of schedules:
@@ -69,23 +65,13 @@ Here are some examples of schedules, assuming that `initialPlannedDate` is 2021-
 * `{ type: "MonthlyOnDayOfReverseIndexedWeekSchedule" }` means repeat on the third-to-last Wednesday of every month at 23:24.
 * `{ type: "MonthlyOnDayOfReverseIndexedWeekSchedule", cycleLength: 3 }` means repeat on the third-to-last Wednesday of the month every 3 months at 23:24.
 
-## Task
-```
-interface Task {
-  // ...existing fields
-  recurrence?: string; // id in recurrences collection
-}
-```
-
-Non-recurring tasks omit the recurrence field. Recurring task occurrences set the recurrence field to the id of whichever recurrence they were created from. The planned dates and other fields of these tasks might differ from when they were originally created.
-
 # Interactions involving recurring tasks
 
-## Creating a recurring task
-In the New Task form, there is a checkbox for the user to indicate that they want to create a recurring task. When the checkbox is activated, new controls appear allowing the user to configure the schedule and the end date. When the form is submitted, a new "recurrence" document is created using this information. The `initialPlannedDate` comes from the same control that would have specified the planned date for non-recurring tasks, and the rest of the controls that would have been used for non-recurring tasks determine the recurring task template. (No "tasks" documents are created.)
+## Creating a task
+The user can create non-recurring tasks as before. When a non-recurring task is created, the new "tasks" document will have a 1-element array as `plannedDates`, holding the date given by the user. In the New Task form, there is a checkbox for the user to indicate that they want to create a recurring task. When the checkbox is activated, new controls appear allowing the user to configure the schedule and the optional end date. When the form is submitted, a new "tasks" document is created using this information.
 
 ## Viewing occurrences of recurring tasks
-The tasks view is capable of showing all occurrences of recurring tasks. It calculates when each occurrence would be, and shows a task list item for each one, which appear alongside the ones for non-recurring tasks. Since there could be infinitely many of these, the view only calculates and displays as many as can fit on the page (plus some buffer). As the user scrolls down, the view shows more tasks, which might require it to calculate further occurrences of recurring tasks.
+The tasks view is capable of showing all occurrences of recurring tasks as separate task list items. It calculates when each occurrence would be, and shows a task list item for each one, which appear alongside the ones for non-recurring tasks. Since there could be infinitely many of these, the view only calculates and displays as many as can fit on the page (plus some buffer). As the user scrolls down, the view shows more tasks, which might require it to calculate further occurrences of recurring tasks.
 
 ## Editing an occurrence of a recurring task
 [TODO]
