@@ -19,3 +19,7 @@ The app enforces the invariant that no pending task has a planned date in the pa
 # Subtasks
 
 [TODO: think about this]
+
+# Views
+
+[[ Views design ]]
