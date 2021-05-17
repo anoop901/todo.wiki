@@ -10,11 +10,13 @@ interface Task {
   schedule?: Schedule;
   endDate?: Date; // only used when schedule is present
 
-  recurrence?: string; // id in the tasks collection. only used when schedule is not present
+  origin?: string; // id in the tasks collection
 }
 ```
 
 A `Task` can now have multiple planned dates. The `plannedDates` Date array replaces the previous `plannedDate` Date, and explicitly lists a finite number of dates that the task occurs. Furthermore, the optional `schedule` field implicitly specifies further occurrences after the latest one in the `plannedDates` array occurring on a regular schedule (potentially infinitely). See [below](#Schedule) for details. **Recurring tasks** are tasks whose `schedule` is specified. If `schedule` is specified, an optional `endDate` specifies when the occurrences end (inclusive).
+
+Some "tasks" documents may be created as a result of [editing an occurrence of a recurring task](#editing-an-occurrence-of-a-recurring-task). When this happens, the new "tasks" document's `origin` is set to the id of the recurring task that caused it to be created. Even though this task can no longer be determined from the original recurring task's document, it is still considered an occurrence of it. Only non-recurring tasks can have a `origin`, and only recurring tasks can be the `origin` of another task.
 
 ## Schedule
 A "schedule" is a way of determining when the next occurrences of a recurring task are, given a starting point. There are various types of schedules:
