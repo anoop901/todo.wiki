@@ -77,7 +77,7 @@ The tasks view is capable of showing all occurrences of recurring tasks as separ
 
 ## Editing an occurrence of a recurring task
 
-Each occurrence of a recurring task can be selected for editing.
+Each occurrence of a recurring task can be selected for editing. The client state will now need to include a way to identify which occurrence of the task is selected, along with the selected task ID.
 
 ### Editing the planned date
 
